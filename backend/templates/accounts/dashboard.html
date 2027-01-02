@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Sahayata{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <h1>SAHAYATA</h1>
+
+        <div>
+            <span>{{ user.username }}</span>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+
+        <h2>Welcome, {{ user.username }}</h2>
+
+        <p>Your role: {{ user.get_role_display }}</p>
+
+        <div class="dashboard-card">
+            <h3>Disaster Reporting and Response System</h3>
+            <p>Monitor and manage disaster reports through Sahayata.</p>
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
